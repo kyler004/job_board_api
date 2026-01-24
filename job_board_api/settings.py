@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'django.contrib.postgres' #For psql full text search
+    'django.contrib.postgres', #For psql full text search
     'rest_framework',
     'django_filters',
     'jobs',
