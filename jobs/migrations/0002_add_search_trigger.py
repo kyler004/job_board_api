@@ -5,7 +5,10 @@ from django.contrib.postgres.search import SearchVector
 
 def update_search_vector(apps, schema_editor):
     """Update search vector for existing jobs"""
-    
+    Job = apps.get_model('jobs', 'Job')
+    Job.objects.updated(
+        search_vector=SearchVector('title', weight='A')+ SearchVector('description', weight='B') + SearchVector('requirements', weight='C')
+    )
 
 class Migration(migrations.Migration):
 
@@ -14,4 +17,19 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+          migrations.RunSQL(
+            sql="""
+            CREATE TRIGGER job_search_vector_update
+            BEFORE INSERT OR UPDATE ON jobs_job
+            FOR EACH ROW EXECUTE FUNCTION
+            tsvector_update_trigger(
+                search_vector, 'pg_catalog.english',
+                title, description, requirements
+            );
+            """,
+            reverse_sql="""
+            DROP TRIGGER IF EXISTS job_search_vector_update ON jobs_job;
+            """
+        ),
+        migrations.RunPython(update_search_vector, migrations.RunPython.noop),
     ]
