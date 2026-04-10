@@ -19,7 +19,7 @@ class CompanySerializer(serializers.ModelSerializer):
 class JobListSerializer(serializers.ModelSerializer):
     """Lighter serializer for list views"""
     company_name = serializers.CharField(source='company.name', read_only=True)
-    company_location = serializers.ClassLookupDict(source='company.location', read_only=True)
+    company_location = serializers.ReadOnlyField(source='company.location')
 
     class Meta: 
         model = Job
