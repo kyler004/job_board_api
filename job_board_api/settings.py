@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'allauth.account',
     'allauth.socialaccount',
     'jobs',
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -170,3 +171,4 @@ ACCOUNT_EMAIL_VERIFICATION = 'none'
 ACCOUNT_AUTHENTICATION_METHOD = 'username'
 ACCOUNT_EMAIL_REQUIRED = False
 SITE_ID = 1
+AUTH_USER_MODEL = 'users.User'
