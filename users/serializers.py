@@ -12,9 +12,15 @@ class CustomUserSerializer(serializers.ModelSerializer):
 class CustomRegisterSerializer(RegisterSerializer):
     role = serializers.ChoiceField(choices=User.ROLE_CHOICES, default='job_seeker')
 
+    def get_cleaned_data(self):
+        data = super().get_cleaned_data()
+        data['role'] = self.validated_data.get('role', 'job_seeker')
+        return data
+
     @transaction.atomic
     def save(self, request):
         user = super().save(request)
-        user.role = self.cleaned_data.get('role')
+        role = self.cleaned_data.get('role')
+        user.role = role
         user.save()
         return user

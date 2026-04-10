@@ -9,6 +9,7 @@ from .serializers import (
     JobDetailSerializer,
     ApplicationSerializer
 )
+from .filters import JobFilter
 from .permissions import IsEmployer, IsOwnerOrReadOnly, IsJobSeeker
 
 class CompanyViewSet(viewsets.ModelViewSet):
@@ -46,7 +47,7 @@ class JobViewSet(viewsets.ModelViewSet):
     """
     queryset = Job.objects.all()
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
-    filterset_fields = ['job_type', 'location', 'company', 'is_active']
+    filterset_class = JobFilter
     search_fields = ['title', 'description', 'requirements']
     ordering_fields = ['created_at', 'salary_max']
 
