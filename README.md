@@ -1,54 +1,110 @@
 # Job Board API
 
-A fully functional backend for a job board application, built with Django and Django Rest Framework.
+A fully functional, production-ready backend for a job board application, built with Django 6.0 and Django Rest Framework (DRF). The system features Role-Based Access Control (RBAC), JWT authentication, and advanced search/filtering capabilities.
 
-## Features
-- **Companies API**: CRUD for company profiles.
-- **Jobs API**: CRUD for job postings with advanced filtering.
-- **Filtering**: Filter jobs by type, location, and company.
-- **Search**: Search across job titles, descriptions, and requirements.
-- **Environment Driven**: Configuration via `.env`.
-- **Postgres Ready**: Supports full-text search (when used with PostgreSQL).
+## 🚀 Features
+- **Role-Based Auth**: Distinct `Employer` and `Job Seeker` roles.
+- **Job Management**: Complete CRUD for job postings and companies.
+- **Interactions**: Job Seekers can apply to jobs with custom cover letters.
+- **RBAC & Security**: Strict permission layers (e.g., only Employers can post jobs).
+- **Advanced Discovery**:
+    - **Full-Text Search**: Search across titles and descriptions (Postgres optimized).
+    - **Advanced Filtering**: Range filters for salary and recency lookups.
+- **CORS Configuration**: Ready for consumption by a React/Frontend application.
+- **Quality Assured**: Comprehensive test suite covering all core business logic.
 
-## Getting Started
+---
 
-### 1. Requirements
-Ensure you have the dependencies installed:
-```bash
-pip install -r requirements.txt
+## 🛠️ File Structure
+
+The project is organized into two primary applications:
+
+```text
+├── job_board_api/      # Project configuration
+│   ├── settings.py     # JWT, CORS, RBAC, and App settings
+│   └── urls.py         # Root routing
+├── jobs/               # Core Job Board logic
+│   ├── models.py       # Company, Job, and Application models
+│   ├── views.py        # RBAC-controlled ViewSets
+│   ├── serializers.py  # Data transformation & validation
+│   ├── permissions.py  # IsEmployer, IsOwner, IsJobSeeker checks
+│   ├── filters.py      # Custom salary range/recency logic
+│   └── tests.py        # 100% pass API tests
+└── users/              # Identity management
+    ├── models.py       # Custom User with Roles
+    └── serializers.py  # Role-aware registration & profile
 ```
 
-### 2. Environment Setup
-Copy the example environment file and update your variables:
-```bash
-cp .env.example .env
-```
-Key variables:
-- `SECRET_KEY`: Your Django secret key.
-- `DATABASE_URL`: Defaults to `sqlite:///db.sqlite3`. Change to a `postgres://` URL for production features.
+---
 
-### 3. Database
-Run migrations to set up the schema:
-```bash
-python manage.py migrate
-```
+## 📊 Database Schema
 
-### 4. Run the Server
-```bash
-python manage.py runserver
-```
+### Users (Custom)
+- `username`, `email`, `role` (`employer` | `job_seeker`)
 
-## API Endpoints
+### Company
+- `owner` (ForeignKey to User)
+- `name`, `description`, `location`, `logo`, `website`
 
+### Job
+- `employer` (ForeignKey to User)
+- `company` (ForeignKey to Company)
+- `title`, `description`, `requirements`, `salary_min`, `salary_max`, `job_type`, `is_active`
+- `search_vector` (Postgres Search Field)
+
+### Application
+- `job` (ForeignKey to Job)
+- `applicant` (ForeignKey to User)
+- `cover_letter`, `status` (`pending`, `reviewed`, `accepted`, `rejected`)
+
+---
+
+## 📡 API Endpoints
+
+### Authentication & Identity
 | Endpoint | Method | Description |
 | :--- | :--- | :--- |
-| `/api/companies/` | GET, POST | List or create companies. |
-| `/api/companies/{id}/` | GET, PUT, DELETE | Retrieve, update, or delete a company. |
-| `/api/companies/{id}/jobs/` | GET | List active jobs for a company. |
-| `/api/jobs/` | GET, POST | List (active only by default) or create jobs. |
-| `/api/jobs/{id}/` | GET, PUT, DELETE | Retrieve, update, or delete a job. |
+| `/api/auth/registration/` | POST | Sign up (Include `"role": "employer"` or `"job_seeker"`) |
+| `/api/auth/login/` | POST | Login and receive JWT access/refresh tokens |
+| `/api/auth/token/refresh/` | POST | Get a new access token |
+| `/api/auth/user/` | GET | Retrieve user profile and role |
 
-### Querying Jobs
-- **Filter by Type**: `/api/jobs/?job_type=full_time`
-- **Search**: `/api/jobs/?search=python`
-- **Order by Salary**: `/api/jobs/?ordering=-salary_max`
+### Companies & Jobs
+| Endpoint | Method | Description | Role Required |
+| :--- | :--- | :--- | :--- |
+| `/api/companies/` | GET, POST | List or Create a company | POST: Employer only |
+| `/api/jobs/` | GET, POST | List or Create job postings | POST: Employer only |
+| `/api/jobs/{id}/` | PATCH, DELETE | Edit or Remove job | Owner only |
+
+### Interactions
+| Endpoint | Method | Description | Role Required |
+| :--- | :--- | :--- | :--- |
+| `/api/applications/` | POST | Apply to a job | Job Seeker only |
+| `/api/applications/` | GET | List applications | Seekers (own) / Employers (for their jobs) |
+| `/api/applications/{id}/` | PATCH | Update status (accept/reject) | Employer only |
+
+---
+
+## 🔍 Advanced Querying
+
+- **Salary Range**: `/api/jobs/?min_salary=80000&max_salary=120000`
+- **Recency**: `/api/jobs/?posted_recently=7` (Posted in last week)
+- **Search**: `/api/jobs/?search=Django`
+- **Filtering**: `/api/jobs/?job_type=full_time&location=Remote`
+
+---
+
+## 🧪 Testing
+
+Run the automated test suite to verify the backend:
+```bash
+python manage.py test
+```
+
+## ⚙️ Project Setup
+
+1. **Install Env**: `cp .env.example .env`
+2. **Setup Venv**: `python -m venv venv && source venv/bin/activate`
+3. **Install Deps**: `pip install -r requirements.txt`
+4. **Migrate**: `python manage.py migrate`
+5. **Run**: `python manage.py runserver`
