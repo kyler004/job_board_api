@@ -156,11 +156,15 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': 10
 }
 
-# dj-rest-auth and Simple JWT settings
-REST_USE_JWT = True
-JWT_AUTH_COOKIE = 'jwt-auth'
-JWT_AUTH_REFRESH_COOKIE = 'jwt-refresh-token'
-JWT_AUTH_HTTPONLY = False  # Set to True for production security
+# dj-rest-auth configuration
+REST_AUTH = {
+    'USE_JWT': True,
+    'JWT_AUTH_COOKIE': 'jwt-auth',
+    'JWT_AUTH_REFRESH_COOKIE': 'jwt-refresh-token',
+    'JWT_AUTH_HTTPONLY': False,
+    'USER_DETAILS_SERIALIZER': 'users.serializers.CustomUserSerializer',
+    'REGISTER_SERIALIZER': 'users.serializers.CustomRegisterSerializer',
+}
 
 from datetime import timedelta
 SIMPLE_JWT = {
@@ -176,12 +180,6 @@ ACCOUNT_AUTHENTICATION_METHOD = 'username'
 ACCOUNT_EMAIL_REQUIRED = False
 SITE_ID = 1
 AUTH_USER_MODEL = 'users.User'
-
-# Auth perfection Custom Serializers
-REST_AUTH_SERIALIZERS = {
-    'USER_DETAILS_SERIALIZER': 'users.serializers.CustomUserSerializer',
-}
-REST_AUTH_REGISTER_SERIALIZER = 'users.serializers.CustomRegisterSerializer'
 
 # CORS settings
 CORS_ALLOWED_ORIGINS = [
