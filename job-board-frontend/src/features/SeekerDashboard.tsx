@@ -9,7 +9,7 @@ export const SeekerDashboard: React.FC = () => {
     queryKey: ['my-applications'],
     queryFn: async () => {
       const res = await api.get('applications/');
-      return res.data;
+      return res.data.results ?? res.data; // handle both paginated and non-paginated
     }
   });
 

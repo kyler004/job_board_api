@@ -13,9 +13,8 @@ export const EmployerDashboard: React.FC = () => {
   const { data: jobs, isLoading: jobsLoading } = useQuery({
     queryKey: ['employer-jobs'],
     queryFn: async () => {
-      // In a real app we'd filter by current user, but our query_params handle it
       const res = await api.get('jobs/?is_active=true'); 
-      return res.data.results;
+      return res.data.results ?? res.data;
     }
   });
 
@@ -24,7 +23,7 @@ export const EmployerDashboard: React.FC = () => {
     queryKey: ['employer-applications'],
     queryFn: async () => {
       const res = await api.get('applications/');
-      return res.data;
+      return res.data.results ?? res.data;
     }
   });
 
