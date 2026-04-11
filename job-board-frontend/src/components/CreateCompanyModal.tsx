@@ -100,12 +100,7 @@ export const CreateCompanyModal: React.FC<CreateCompanyModalProps> = ({ isOpen, 
 
             <form onSubmit={handleSubmit} className="ccm-form">
               <div className="ccm-field pjm-full">
-                <label style={{
-                  color: 'var(--text-primary)',
-                  fontWeight: 600,
-                  marginBottom: 'var(--space-sm)',
-                  display: 'block',
-                }}>Company Name *</label>
+                <label>Company Name *</label>
                 <div className="pjm-input-wrap">
                   <Building2 size={16} className="pjm-field-icon" />
                   <input

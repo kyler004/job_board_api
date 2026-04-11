@@ -41,6 +41,9 @@
 
 .ccm-field {
   margin-bottom: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .ccm-field label {
@@ -48,7 +51,61 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-secondary);
-  margin-bottom: 6px;
+}
+
+/* Shared Input Styles */
+.pjm-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+
+.pjm-field-icon {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  color: var(--text-muted);
+}
+
+.pjm-icon-top {
+  top: 14px;
+}
+
+.pjm-full {
+  grid-column: 1 / -1;
+}
+
+.pjm-field-icon + input,
+.pjm-field-icon + textarea,
+.pjm-field-icon + select,
+.ccm-field input,
+.ccm-field textarea,
+.ccm-field select {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px 12px 42px;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+  resize: vertical;
+}
+
+.ccm-field input:focus,
+.ccm-field textarea:focus,
+.ccm-field select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  background: var(--bg-tertiary);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.pjm-error {
+  font-size: 0.75rem;
+  color: var(--danger);
+  margin-top: 4px;
 }
 
 .ccm-actions {
@@ -77,4 +134,8 @@
 .ccm-success p {
   color: var(--text-secondary);
   max-width: 320px;
+}
+
+@media (max-width: 480px) {
+  .ccm-content { padding: var(--space-lg); }
 }
