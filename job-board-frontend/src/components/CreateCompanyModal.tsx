@@ -1,9 +1,16 @@
-import React, { useState } from 'react';
-import { X, Building2, MapPin, Globe, FileText, CheckCircle } from 'lucide-react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import api from '../services/api';
-import { Button } from './Button';
-import './CreateCompanyModal.css';
+import React, { useState } from "react";
+import {
+  X,
+  Building2,
+  MapPin,
+  Globe,
+  FileText,
+  CheckCircle,
+} from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import api from "../services/api";
+import { Button } from "./Button";
+import "./CreateCompanyModal.css";
 
 interface CreateCompanyModalProps {
   isOpen: boolean;
@@ -11,15 +18,18 @@ interface CreateCompanyModalProps {
 }
 
 const INITIAL_FORM = {
-  name: '',
-  description: '',
-  location: '',
-  website: '',
+  name: "",
+  description: "",
+  location: "",
+  website: "",
 };
 
 type FormData = typeof INITIAL_FORM;
 
-export const CreateCompanyModal: React.FC<CreateCompanyModalProps> = ({ isOpen, onClose }) => {
+export const CreateCompanyModal: React.FC<CreateCompanyModalProps> = ({
+  isOpen,
+  onClose,
+}) => {
   const [form, setForm] = useState<FormData>(INITIAL_FORM);
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [isSuccess, setIsSuccess] = useState(false);
@@ -27,19 +37,23 @@ export const CreateCompanyModal: React.FC<CreateCompanyModalProps> = ({ isOpen, 
 
   const createCompany = useMutation({
     mutationFn: async (data: FormData) => {
-      return api.post('companies/', data);
+      return api.post("companies/", data);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['my-companies'] });
+      queryClient.invalidateQueries({ queryKey: ["my-companies"] });
       setIsSuccess(true);
     },
     onError: (err: any) => {
-      setErrors(err.response?.data || { name: 'Something went wrong. Please try again.' });
+      setErrors(
+        err.response?.data || {
+          name: "Something went wrong. Please try again.",
+        },
+      );
     },
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -50,9 +64,10 @@ export const CreateCompanyModal: React.FC<CreateCompanyModalProps> = ({ isOpen, 
 
   const validate = (): boolean => {
     const newErrors: Partial<FormData> = {};
-    if (!form.name.trim()) newErrors.name = 'Company name is required';
-    if (!form.description.trim()) newErrors.description = 'Description is required';
-    if (!form.location.trim()) newErrors.location = 'Location is required';
+    if (!form.name.trim()) newErrors.name = "Company name is required";
+    if (!form.description.trim())
+      newErrors.description = "Description is required";
+    if (!form.location.trim()) newErrors.location = "Location is required";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -83,8 +98,12 @@ export const CreateCompanyModal: React.FC<CreateCompanyModalProps> = ({ isOpen, 
           <div className="ccm-success">
             <CheckCircle size={52} color="var(--success)" />
             <h2>Company Created!</h2>
-            <p>You can now post job openings for <strong>{form.name}</strong>.</p>
-            <Button variant="primary" onClick={handleClose}>Awesome</Button>
+            <p>
+              You can now post job openings for <strong>{form.name}</strong>.
+            </p>
+            <Button variant="primary" onClick={handleClose}>
+              Awesome
+            </Button>
           </div>
         ) : (
           <>
@@ -110,7 +129,9 @@ export const CreateCompanyModal: React.FC<CreateCompanyModalProps> = ({ isOpen, 
                     placeholder="e.g. Acme Corp"
                   />
                 </div>
-                {errors.name && <span className="pjm-error">{errors.name}</span>}
+                {errors.name && (
+                  <span className="pjm-error">{errors.name}</span>
+                )}
               </div>
 
               <div className="ccm-field pjm-full">
@@ -124,7 +145,9 @@ export const CreateCompanyModal: React.FC<CreateCompanyModalProps> = ({ isOpen, 
                     placeholder="e.g. San Francisco, CA"
                   />
                 </div>
-                {errors.location && <span className="pjm-error">{errors.location}</span>}
+                {errors.location && (
+                  <span className="pjm-error">{errors.location}</span>
+                )}
               </div>
 
               <div className="ccm-field pjm-full">
@@ -138,7 +161,9 @@ export const CreateCompanyModal: React.FC<CreateCompanyModalProps> = ({ isOpen, 
                     placeholder="https://example.com"
                   />
                 </div>
-                {errors.website && <span className="pjm-error">{errors.website}</span>}
+                {errors.website && (
+                  <span className="pjm-error">{errors.website}</span>
+                )}
               </div>
 
               <div className="ccm-field pjm-full">
@@ -153,12 +178,20 @@ export const CreateCompanyModal: React.FC<CreateCompanyModalProps> = ({ isOpen, 
                     rows={4}
                   />
                 </div>
-                {errors.description && <span className="pjm-error">{errors.description}</span>}
+                {errors.description && (
+                  <span className="pjm-error">{errors.description}</span>
+                )}
               </div>
 
               <div className="ccm-actions">
-                <Button variant="ghost" type="button" onClick={handleClose}>Cancel</Button>
-                <Button variant="primary" type="submit" isLoading={createCompany.isPending}>
+                <Button variant="ghost" type="button" onClick={handleClose}>
+                  Cancel
+                </Button>
+                <Button
+                  variant="primary"
+                  type="submit"
+                  isLoading={createCompany.isPending}
+                >
                   Create Company
                 </Button>
               </div>
