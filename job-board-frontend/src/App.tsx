@@ -6,6 +6,7 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { HomePage } from './pages/HomePage';
 import { DashboardPage } from './pages/DashboardPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import './App.css';
 
 const queryClient = new QueryClient();
@@ -45,6 +46,9 @@ function App() {
                   </ProtectedRoute>
                 } 
               />
+
+              {/* 404 Catch All */}
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </div>
         </Router>
