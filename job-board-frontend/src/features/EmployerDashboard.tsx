@@ -4,12 +4,14 @@ import { Plus, Users, Briefcase, Check, X, Eye } from 'lucide-react';
 import api from '../services/api';
 import { Button } from '../components/Button';
 import { PostJobModal } from '../components/PostJobModal';
+import { CreateCompanyModal } from '../components/CreateCompanyModal';
 import './Dashboard.css';
 
 export const EmployerDashboard: React.FC = () => {
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<'jobs' | 'applications'>('jobs');
   const [isPostJobModalOpen, setIsPostJobModalOpen] = useState(false);
+  const [isCreateCompanyModalOpen, setIsCreateCompanyModalOpen] = useState(false);
 
   // Fetch Jobs posted by this employer
   const { data: jobs, isLoading: jobsLoading } = useQuery({
@@ -61,14 +63,24 @@ export const EmployerDashboard: React.FC = () => {
         <div className="tab-content">
           <div className="tab-header">
              <h3>Active Postings ({jobs?.length || 0})</h3>
-             <Button 
-               variant="primary" 
-               size="sm" 
-               leftIcon={<Plus size={16} />}
-               onClick={() => setIsPostJobModalOpen(true)}
-             >
-               Post New Job
-             </Button>
+             <div className="tab-actions">
+               <Button 
+                 variant="glass" 
+                 size="sm" 
+                 leftIcon={<Building2 size={16} />}
+                 onClick={() => setIsCreateCompanyModalOpen(true)}
+               >
+                 Register Company
+               </Button>
+               <Button 
+                 variant="primary" 
+                 size="sm" 
+                 leftIcon={<Plus size={16} />}
+                 onClick={() => setIsPostJobModalOpen(true)}
+               >
+                 Post New Job
+               </Button>
+             </div>
           </div>
           
           <div className="table-container glass">
@@ -164,6 +176,11 @@ export const EmployerDashboard: React.FC = () => {
       <PostJobModal 
         isOpen={isPostJobModalOpen} 
         onClose={() => setIsPostJobModalOpen(false)} 
+      />
+
+      <CreateCompanyModal 
+        isOpen={isCreateCompanyModalOpen} 
+        onClose={() => setIsCreateCompanyModalOpen(false)} 
       />
     </div>
   );

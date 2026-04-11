@@ -57,6 +57,13 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: var(--space-md);
+  gap: var(--space-md);
+}
+
+.tab-actions {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
 }
 
 .dashboard-table {
