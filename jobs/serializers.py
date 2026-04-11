@@ -60,14 +60,14 @@ class ApplicationSerializer(serializers.ModelSerializer):
             'id', 'job', 'job_title', 'applicant', 'applicant_name',
             'cover_letter', 'status', 'applied_at'
         ]
-        read_only_fields = ['applicant', 'status', 'applied_at']
+        read_only_fields = ['applicant', 'applied_at']
 
     def validate(self, data):
         """
         Check that the job is still open for applications.
         """
         job = data.get('job')
-        if job.status != 'open':
+        if job and job.status != 'open':
             raise serializers.ValidationError(
                 "This position is no longer accepting applications."
             )
