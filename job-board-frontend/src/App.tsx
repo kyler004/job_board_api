@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { HomePage } from './pages/HomePage';
+import { DashboardPage } from './pages/DashboardPage';
 import './App.css';
 
 const queryClient = new QueryClient();
@@ -40,7 +41,7 @@ function App() {
                 path="/dashboard" 
                 element={
                   <ProtectedRoute>
-                    <div>Dashboard (Coming Soon)</div>
+                    <DashboardPage />
                   </ProtectedRoute>
                 } 
               />
