@@ -3,11 +3,13 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus, Users, Briefcase, Check, X, Eye } from 'lucide-react';
 import api from '../services/api';
 import { Button } from '../components/Button';
+import { PostJobModal } from '../components/PostJobModal';
 import './Dashboard.css';
 
 export const EmployerDashboard: React.FC = () => {
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<'jobs' | 'applications'>('jobs');
+  const [isPostJobModalOpen, setIsPostJobModalOpen] = useState(false);
 
   // Fetch Jobs posted by this employer
   const { data: jobs, isLoading: jobsLoading } = useQuery({
@@ -59,7 +61,12 @@ export const EmployerDashboard: React.FC = () => {
         <div className="tab-content">
           <div className="tab-header">
              <h3>Active Postings ({jobs?.length || 0})</h3>
-             <Button variant="primary" size="sm" leftIcon={<Plus size={16} />}>
+             <Button 
+               variant="primary" 
+               size="sm" 
+               leftIcon={<Plus size={16} />}
+               onClick={() => setIsPostJobModalOpen(true)}
+             >
                Post New Job
              </Button>
           </div>
@@ -153,6 +160,11 @@ export const EmployerDashboard: React.FC = () => {
           </div>
         </div>
       )}
+
+      <PostJobModal 
+        isOpen={isPostJobModalOpen} 
+        onClose={() => setIsPostJobModalOpen(false)} 
+      />
     </div>
   );
 };

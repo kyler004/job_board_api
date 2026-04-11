@@ -1,0 +1,173 @@
+.pjm-content {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  border-radius: var(--radius-lg);
+  overflow-y: auto;
+  position: relative;
+  padding: var(--space-xl);
+  animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reuse modalIn from JobModal via the overlay, this just styles the panel */
+.pjm-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.pjm-icon {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  color: var(--accent-primary);
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pjm-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.pjm-header p {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+/* Grid layout for fields */
+.pjm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.pjm-full {
+  grid-column: 1 / -1;
+}
+
+/* Field */
+.pjm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pjm-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.pjm-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+
+.pjm-field-icon {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  color: var(--text-muted);
+}
+
+.pjm-icon-top {
+  top: 14px;
+}
+
+.pjm-field input,
+.pjm-field select,
+.pjm-field textarea {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px 12px 42px;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+  resize: vertical;
+}
+
+.pjm-field select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.pjm-field input:focus,
+.pjm-field select:focus,
+.pjm-field textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  background: var(--bg-tertiary);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.pjm-field input::placeholder,
+.pjm-field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.has-error .pjm-field input,
+.has-error .pjm-field textarea,
+.has-error .pjm-field select {
+  border-color: var(--danger);
+}
+
+.pjm-error {
+  font-size: 0.75rem;
+  color: var(--danger);
+}
+
+.pjm-hint {
+  font-size: 0.75rem;
+  color: var(--warning);
+}
+
+/* Actions */
+.pjm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--glass-border);
+}
+
+/* Success */
+.pjm-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-xl) var(--space-lg);
+  gap: var(--space-md);
+}
+
+.pjm-success h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.pjm-success p {
+  color: var(--text-secondary);
+  max-width: 320px;
+}
+
+/* Input without icon */
+.pjm-field select {
+  padding-left: 42px;
+}
+
+@media (max-width: 640px) {
+  .pjm-grid { grid-template-columns: 1fr; }
+  .pjm-full { grid-column: 1; }
+  .pjm-content { padding: var(--space-lg); }
+}
