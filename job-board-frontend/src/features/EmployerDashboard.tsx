@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Plus, Users, Briefcase, Check, X, Eye } from 'lucide-react';
+import { Plus, Users, Briefcase, Check, X, Eye, Building2 } from 'lucide-react';
 import api from '../services/api';
 import { Button } from '../components/Button';
 import { PostJobModal } from '../components/PostJobModal';
