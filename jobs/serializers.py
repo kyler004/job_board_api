@@ -71,4 +71,11 @@ class ApplicationSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 "This position is no longer accepting applications."
             )
+        
+        # Check for duplicate applications
+        user = self.context['request'].user
+        if Application.objects.filter(job=job, applicant=user).exists():
+            raise serializers.ValidationError(
+                "You have already applied for this position."
+            )
         return data
