@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { HomePage } from './pages/HomePage';
 import './App.css';
 
 const queryClient = new QueryClient();
@@ -32,8 +33,7 @@ function App() {
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               
-              {/* Home / Job discovery (Public-ish list, but login for details) */}
-              <Route path="/" element={<div>Home Page (Coming Soon)</div>} />
+              <Route path="/" element={<HomePage />} />
               
               {/* Protected Routes */}
               <Route 
