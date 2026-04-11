@@ -7,9 +7,10 @@ import './JobFeed.css';
 interface JobFeedProps {
   searchTerm?: string;
   location?: string;
+  onJobClick?: (id: number) => void;
 }
 
-export const JobFeed: React.FC<JobFeedProps> = ({ searchTerm, location }) => {
+export const JobFeed: React.FC<JobFeedProps> = ({ searchTerm, location, onJobClick }) => {
   const fetchJobs = async () => {
     const params = new URLSearchParams();
     if (searchTerm) params.append('search', searchTerm);
@@ -59,7 +60,7 @@ export const JobFeed: React.FC<JobFeedProps> = ({ searchTerm, location }) => {
   return (
     <div className="job-grid">
       {jobs?.map((job: any) => (
-        <JobCard key={job.id} job={job} />
+        <JobCard key={job.id} job={job} onClick={() => onJobClick?.(job.id)} />
       ))}
     </div>
   );

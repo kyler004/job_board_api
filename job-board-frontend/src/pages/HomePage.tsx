@@ -2,11 +2,13 @@ import { Header } from '../components/Header';
 import { Button } from '../components/Button';
 import { Input } from '../components/Input';
 import { JobFeed } from '../components/JobFeed';
+import { JobModal } from '../components/JobModal';
 import './HomePage.css';
 
 export const HomePage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [location, setLocation] = useState('');
+  const [selectedJobId, setSelectedJobId] = useState<number | null>(null);
 
   return (
     <div className="home-page">
@@ -74,8 +76,17 @@ export const HomePage: React.FC = () => {
             </Button>
           </div>
           
-          <JobFeed searchTerm={searchTerm} location={location} />
+          <JobFeed 
+            searchTerm={searchTerm} 
+            location={location} 
+            onJobClick={(id) => setSelectedJobId(id)} 
+          />
         </section>
+
+        <JobModal 
+          jobId={selectedJobId} 
+          onClose={() => setSelectedJobId(null)} 
+        />
       </main>
     </div>
   );
