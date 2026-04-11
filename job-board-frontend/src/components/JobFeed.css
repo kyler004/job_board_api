@@ -1,0 +1,45 @@
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.feed-error, .feed-empty {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-lg);
+}
+
+/* Skeletons */
+.job-card.skeleton {
+  min-height: 200px;
+  cursor: default;
+  pointer-events: none;
+}
+
+.skeleton-header, .skeleton-body, .skeleton-footer {
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0.03) 25%, 
+    rgba(255, 255, 255, 0.06) 50%, 
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-header { height: 48px; margin-bottom: var(--space-md); }
+.skeleton-body { height: 60px; margin-bottom: var(--space-md); }
+.skeleton-footer { height: 24px; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@media (max-width: 480px) {
+  .job-grid { grid-template-columns: 1fr; }
+}

@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
-import { Search, MapPin, Briefcase, Filter, Sparkles } from 'lucide-react';
 import { Header } from '../components/Header';
 import { Button } from '../components/Button';
 import { Input } from '../components/Input';
+import { JobFeed } from '../components/JobFeed';
 import './HomePage.css';
 
 export const HomePage: React.FC = () => {
@@ -66,7 +65,7 @@ export const HomePage: React.FC = () => {
           <div className="blob blob-2" />
         </section>
 
-        {/* Categories / Filters (Simplified placeholder) */}
+        {/* Job Feed */}
         <section className="feed-controls container">
           <div className="section-header">
             <h2>Recent Job Postings</h2>
@@ -75,13 +74,7 @@ export const HomePage: React.FC = () => {
             </Button>
           </div>
           
-          {/* Job List will go here in next step */}
-          <div className="jobs-placeholder">
-             {/* We will implement the actual JobCard and JobFeed next */}
-             <div className="loading-state">
-                <p>Fetching the latest opportunities...</p>
-             </div>
-          </div>
+          <JobFeed searchTerm={searchTerm} location={location} />
         </section>
       </main>
     </div>
