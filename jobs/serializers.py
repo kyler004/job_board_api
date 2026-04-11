@@ -15,7 +15,7 @@ class CompanySerializer(serializers.ModelSerializer):
     
     def get_jobs_count(self, obj):
         """Get the number of active jobs for this company"""
-        return obj.jobs.filter(is_active=True).count()
+        return obj.jobs.filter(status='open').count()
 
 class JobListSerializer(serializers.ModelSerializer):
     """Lighter serializer for list views"""
@@ -27,7 +27,7 @@ class JobListSerializer(serializers.ModelSerializer):
         model = Job
         fields = [
             'id', 'employer', 'title', 'company_name', 'company_location', 'location', 'salary_min',
-            'salary_max', 'job_type', 'created_at'
+            'salary_max', 'job_type', 'status', 'created_at'
         ]
     
 class JobDetailSerializer(serializers.ModelSerializer):
@@ -46,7 +46,7 @@ class JobDetailSerializer(serializers.ModelSerializer):
             'id', 'employer', 'company', 'company_id', 'title', 
             'description', 'requirements', 'location',
             'salary_min', 'salary_max', 'job_type',
-            'is_active', 'created_at', 'updated_at'
+            'status', 'is_active', 'created_at', 'updated_at'
         ]
         read_only_fields = ['created_at', 'updated_at']
 
@@ -61,3 +61,14 @@ class ApplicationSerializer(serializers.ModelSerializer):
             'cover_letter', 'status', 'applied_at'
         ]
         read_only_fields = ['applicant', 'status', 'applied_at']
+
+    def validate(self, data):
+        """
+        Check that the job is still open for applications.
+        """
+        job = data.get('job')
+        if job.status != 'open':
+            raise serializers.ValidationError(
+                "This position is no longer accepting applications."
+            )
+        return data

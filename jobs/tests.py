@@ -103,3 +103,18 @@ class JobBoardTests(APITestCase):
         response = self.client.get(url, {'max_salary': 40000})
         self.assertEqual(len(response.data['results']), 1)
         self.assertEqual(response.data['results'][0]['title'], "Intern")
+
+    def test_cannot_apply_to_filled_job(self):
+        """Verify that applying to a job with status other than 'open' fails."""
+        self.job.status = 'filled'
+        self.job.save()
+
+        self.client.force_authenticate(user=self.seeker_user)
+        url = reverse('application-list')
+        data = {
+            "job": self.job.id,
+            "cover_letter": "I'm too late!"
+        }
+        response = self.client.post(url, data)
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("no longer accepting applications", str(response.data))

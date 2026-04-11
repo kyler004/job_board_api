@@ -35,6 +35,12 @@ class Job(models.Model):
         ('internship', 'Internship'),
     ]
 
+    STATUS_CHOICES = [
+        ('open', 'Open'),
+        ('filled', 'Filled'),
+        ('closed', 'Closed'),
+    ]
+
     employer = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -67,6 +73,11 @@ class Job(models.Model):
         max_length=20, 
         choices=JOB_TYPE_CHOICES, 
         default='full_time'
+    )
+    status = models.CharField(
+        max_length=20, 
+        choices=STATUS_CHOICES, 
+        default='open'
     )
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)

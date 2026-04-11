@@ -36,7 +36,7 @@ class CompanyViewSet(viewsets.ModelViewSet):
     def jobs(self, request, pk=None):
         """Get all active jobs for a specific company"""
         company = self.get_object()
-        jobs = company.jobs.filter(is_active=True)
+        jobs = company.jobs.filter(status='open')
         serializer = JobListSerializer(jobs, many=True)
         return Response(serializer.data)
 
@@ -66,11 +66,11 @@ class JobViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         queryset = Job.objects.all()
         if self.action == 'list':
-            # Only show active jobs in the list view by default
+            # Only show open jobs in the list view by default
             # unless a specific filter is provided
-            is_active = self.request.query_params.get('is_active')
-            if is_active is None:
-                queryset = queryset.filter(is_active=True)
+            status_filter = self.request.query_params.get('status')
+            if status_filter is None:
+                queryset = queryset.filter(status='open')
         return queryset
 
     def perform_create(self, serializer):
