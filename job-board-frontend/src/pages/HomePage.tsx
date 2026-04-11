@@ -1,3 +1,5 @@
+import React, { useState } from 'react';
+import { Search, MapPin, Filter, Sparkles } from 'lucide-react';
 import { Header } from '../components/Header';
 import { Button } from '../components/Button';
 import { Input } from '../components/Input';
